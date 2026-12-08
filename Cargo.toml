@@ -35,7 +35,7 @@ wasm-bindgen-futures = "0.4.80"
 gloo-timers = { version = "0.4.1", features = ["futures"] }
 
 [dev-dependencies]
-russh = "0.65.1"
+russh = "0.66.1"
 env_logger = "0.11.11"
 anyhow = "1.0.104"
 criterion = { version = "0.8.2", features = ["async_tokio"] }
