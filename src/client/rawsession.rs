@@ -192,10 +192,15 @@ impl From<LimitsExtension> for Limits {
     }
 }
 
-/// Implements raw work with the protocol in request-response format.
-/// If the server returns a `Status` packet and it has the code Ok
-/// then the packet is returned as Ok in other error cases
-/// the packet is stored as Err.
+/// Sends SFTP requests and receives their replies.
+///
+/// Methods that return [`Status`], such as [`close`](Self::close), succeed
+/// when the server replies with [`StatusCode::Ok`]. Other status codes
+/// produce [`Error::Status`].
+///
+/// Methods that expect a specific packet require that packet for success.
+/// For example, [`read`](Self::read) requires [`Data`] and returns
+/// [`Error::Status`] for any status reply, even [`StatusCode::Ok`].
 pub struct RawSftpSession {
     tx: mpsc::UnboundedSender<Queued>,
     written: Arc<AtomicUsize>,
